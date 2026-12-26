@@ -78,7 +78,7 @@
   "presets": [
     {
       "id": "cinema-iris",
-      "enabled": true,
+      "enabled": false,
       "name": "Signature Iris Launch",
       "nameHi": "सिग्नेचर आइरिस लॉन्च",
       "tag": "Best Pick",
@@ -101,7 +101,7 @@
     },
     {
       "id": "magnetic-snap",
-      "enabled": true,
+      "enabled": false,
       "name": "Magnetic Snap",
       "nameHi": "मैग्नेटिक स्नैप",
       "tag": "Pro Minimal",
@@ -124,7 +124,7 @@
     },
     {
       "id": "bug-salute",
-      "enabled": true,
+      "enabled": false,
       "name": "Smart Peek & Blink",
       "nameHi": "स्मार्ट पीक और ब्लिंक",
       "tag": "Character",
@@ -147,7 +147,7 @@
     },
     {
       "id": "android-splash",
-      "enabled": true,
+      "enabled": false,
       "name": "Android 12+ Native",
       "nameHi": "एंड्रॉइड 12+ नेटिव",
       "tag": "1000ms Spec",
@@ -170,7 +170,7 @@
     },
     {
       "id": "orbit-reveal",
-      "enabled": true,
+      "enabled": false,
       "name": "Radial Arc Reveal",
       "nameHi": "रेडियल आर्क रिवील",
       "tag": "Sleek",
@@ -193,7 +193,7 @@
     },
     {
       "id": "minimal-draw",
-      "enabled": true,
+      "enabled": false,
       "name": "Blueprint to Solid",
       "nameHi": "ब्लूप्रिंट टू सॉलिड",
       "tag": "Clean",
