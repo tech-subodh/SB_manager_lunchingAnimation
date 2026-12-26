@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "updatedAt": "2026-12-25T18:40:00.000Z",
-  "appTitle": "SB Studio",
+  "appTitle": "SB Manager",
   "subtitle": "Smart Files & Debug",
   "activePresetId": "cinema-iris",
   "activeThemeId": "obsidian-pro",
-  "mask": "squircle",
+  "mask": "square",
   "showBackground": true,
   "showExitTransition": true,
   "colors": {
