@@ -7,7 +7,7 @@
   "activeThemeId": "obsidian-pro",
   "mask": "square",
   "showBackground": true,
-  "showExitTransition": true,
+  "showExitTransition": false,
   "colors": {
     "background": "#01e0ee",
     "folder": "#474747",
