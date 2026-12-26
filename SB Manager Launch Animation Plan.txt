@@ -1,0 +1,814 @@
+================================================================================
+SB MANAGER LAUNCH ANIMATION — COMPLETE FIXED ANTIGRAVITY PLAN & CODE
+Target Repository: tech-subodh/SB_Manager
+Active Preset: cinema-iris (Signature Iris Launch)
+Active Launch Theme: cyan-iris (Cyan Iris / #121820)
+================================================================================
+
+0. INSTRUCTIONS FOR ANTIGRAVITY (READ FIRST)
+--------------------------------------------------------------------------------
+1. Inspect `tech-subodh/SB_Manager` first to detect the real package name,
+   existing LAUNCHER Activity (Java/Kotlin), and existing app theme.
+2. Create a feature branch (or commit cleanly on main if requested):
+     git checkout -b feat/sb-vector-launch-animation
+3. Apply all files and fixes from Sections 1 to 7 below. Replace placeholder
+   package name `com.sb.manager.splash` and `@style/Theme.ExistingApp` with
+   the repository's real package and launcher theme.
+4. Add ONLY the required lightweight dependency in app Gradle:
+     implementation("androidx.core:core-splashscreen:1.0.1")
+   (Do NOT add OkHttp or Lottie bloat — use built-in `HttpsURLConnection`.)
+5. In `AndroidManifest.xml`, set on the REAL LAUNCHER activity:
+     android:theme="@style/Theme.App.Starting"
+6. Keep all new Kotlin classes 100% Java-interoperable (`@JvmStatic`,
+   `@JvmOverloads`) so existing Java activities call them cleanly.
+7. Run all unit tests + `./gradlew assembleFullDebug -Pmp.arm64only=true`
+   with zero errors, commit, push, and verify GitHub Actions APK build passes.
+
+
+================================================================================
+1. FILE: data/launch-config.json (also copy to app/src/main/assets/launch-config.json)
+================================================================================
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26T09:00:00.000Z",
+  "appTitle": "SB Manager",
+  "subtitle": "Smart Files & APK Tools",
+  "activePresetId": "cinema-iris",
+  "activeThemeId": "cyan-iris",
+  "mask": "squircle",
+  "showBackground": true,
+  "showExitTransition": true,
+  "colors": {
+    "background": "#01e0ee",
+    "folder": "#474747",
+    "grayCard": "#d4d4d4",
+    "coralCard": "#ff8a65",
+    "bug": "#5b85fa",
+    "ink": "#ffffff"
+  },
+  "themes": [
+    {
+      "id": "cyan-iris",
+      "name": "Cyan Iris",
+      "nameHi": "स्यान आइरिस",
+      "subtitleHi": "डार्क ओपनिंग से ब्रांड स्यान फ्लड और क्लीन ऐप स्क्रीन",
+      "splashStartBg": "#121820",
+      "splashFloodBg": "#01E0EE",
+      "splashFinalBg": "#0D171E",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#7DD3FC",
+      "accentRing": "#01E0EE",
+      "statusBarDark": false,
+      "appHeaderBg": "#0F1A22",
+      "appCanvasBg": "#0B1218",
+      "appCardBg": "#142029",
+      "appCardBorder": "#1E313E",
+      "appText": "#F1F5F9",
+      "appSubtext": "#94A3B8"
+    },
+    {
+      "id": "obsidian-pro",
+      "name": "Obsidian Pro",
+      "nameHi": "ऑब्सिडियन प्रो",
+      "subtitleHi": "प्रीमियम डीप-डार्क स्प्लैश, सॉफ्ट स्यान हेलो और क्रिस्प ग्लीम",
+      "splashStartBg": "#0A0E14",
+      "splashFloodBg": "#0B1A26",
+      "splashFinalBg": "#0D1117",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#94A3B8",
+      "accentRing": "#01E0EE",
+      "statusBarDark": false,
+      "appHeaderBg": "#161B22",
+      "appCanvasBg": "#0D1117",
+      "appCardBg": "#161B22",
+      "appCardBorder": "#262C36",
+      "appText": "#F0F6FC",
+      "appSubtext": "#8B949E"
+    },
+    {
+      "id": "studio-day",
+      "name": "Studio Day",
+      "nameHi": "स्टूडियो लाइट",
+      "subtitleHi": "ब्राइट क्लीन डेलाइट स्प्लैश — Android 12+ के लिए बेहद स्मूद",
+      "splashStartBg": "#F4F9FB",
+      "splashFloodBg": "#01E0EE",
+      "splashFinalBg": "#FFFFFF",
+      "textPrimary": "#0F172A",
+      "textMuted": "#0E7490",
+      "accentRing": "#0891B2",
+      "statusBarDark": true,
+      "appHeaderBg": "#FFFFFF",
+      "appCanvasBg": "#F4F7F9",
+      "appCardBg": "#FFFFFF",
+      "appCardBorder": "#E2E8F0",
+      "appText": "#0F172A",
+      "appSubtext": "#64748B"
+    }
+  ],
+  "presets": [
+    {
+      "id": "cinema-iris",
+      "enabled": true,
+      "name": "Signature Iris Launch",
+      "nameHi": "सिग्नेचर आइरिस लॉन्च",
+      "tag": "Best Pick",
+      "durationMs": 1250,
+      "recommendedTheme": "cyan-iris",
+      "descriptionHi": "स्यान रिंग एक्सपेंशन, स्क्वैश-एंड-स्ट्रेच फ़ोल्डर लैंडिंग, शीन स्वीप और क्रिस्प SB स्ट्रोक रिवील।",
+      "useCaseHi": "Flagship App Launch",
+      "params": {
+        "overshoot": 1.45,
+        "sheenEnabled": true,
+        "orbitArcEnabled": true,
+        "irisEnabled": true,
+        "blinkEnabled": true,
+        "wordmarkEnabled": true,
+        "shadowEnabled": true,
+        "exitEnabled": true,
+        "loop": false,
+        "speed": 1
+      }
+    },
+    {
+      "id": "magnetic-snap",
+      "enabled": true,
+      "name": "Magnetic Snap",
+      "nameHi": "मैग्नेटिक स्नैप",
+      "tag": "Pro Minimal",
+      "durationMs": 1100,
+      "recommendedTheme": "obsidian-pro",
+      "descriptionHi": "प्रेसिजन स्प्रिंग के साथ लेयर्स एक साथ लॉक होती हैं और स्यान ग्लीम पास होता है।",
+      "useCaseHi": "Dev & Utility Apps",
+      "params": {
+        "overshoot": 1.15,
+        "sheenEnabled": true,
+        "orbitArcEnabled": true,
+        "irisEnabled": false,
+        "blinkEnabled": true,
+        "wordmarkEnabled": true,
+        "shadowEnabled": true,
+        "exitEnabled": true,
+        "loop": false,
+        "speed": 1
+      }
+    },
+    {
+      "id": "bug-salute",
+      "enabled": true,
+      "name": "Smart Peek & Blink",
+      "nameHi": "स्मार्ट पीक और ब्लिंक",
+      "tag": "Character",
+      "durationMs": 1300,
+      "recommendedTheme": "cyan-iris",
+      "descriptionHi": "कोरल कार्ड पंखे की तरह खुलता है और बग बाहर झांककर ब्लिंक देता है।",
+      "useCaseHi": "Modern Brand Splash",
+      "params": {
+        "overshoot": 1.75,
+        "sheenEnabled": true,
+        "orbitArcEnabled": false,
+        "irisEnabled": true,
+        "blinkEnabled": true,
+        "wordmarkEnabled": true,
+        "shadowEnabled": true,
+        "exitEnabled": true,
+        "loop": false,
+        "speed": 1
+      }
+    },
+    {
+      "id": "android-splash",
+      "enabled": true,
+      "name": "Android 12+ Native",
+      "nameHi": "एंड्रॉइड 12+ नेटिव",
+      "tag": "Fast Spec",
+      "durationMs": 950,
+      "recommendedTheme": "studio-day",
+      "descriptionHi": "Android SplashScreen API की तेज़ टाइमिंग के मुताबिक ट्यून किया गया शार्प लॉन्च।",
+      "useCaseHi": "Fast Production Launch",
+      "params": {
+        "overshoot": 1.25,
+        "sheenEnabled": false,
+        "orbitArcEnabled": false,
+        "irisEnabled": true,
+        "blinkEnabled": true,
+        "wordmarkEnabled": true,
+        "shadowEnabled": true,
+        "exitEnabled": true,
+        "loop": false,
+        "speed": 1
+      }
+    },
+    {
+      "id": "orbit-reveal",
+      "enabled": true,
+      "name": "Radial Arc Reveal",
+      "nameHi": "रेडियल आर्क रिवील",
+      "tag": "Sleek",
+      "durationMs": 1200,
+      "recommendedTheme": "obsidian-pro",
+      "descriptionHi": "पहले स्यान ऑर्बिट आर्क चारों ओर घूमकर लॉक होता है, फिर पूरा आइकन खिलकर बाहर आता है।",
+      "useCaseHi": "Dark Mode Splash",
+      "params": {
+        "overshoot": 1.4,
+        "sheenEnabled": true,
+        "orbitArcEnabled": true,
+        "irisEnabled": false,
+        "blinkEnabled": true,
+        "wordmarkEnabled": true,
+        "shadowEnabled": true,
+        "exitEnabled": true,
+        "loop": false,
+        "speed": 1
+      }
+    },
+    {
+      "id": "minimal-draw",
+      "enabled": true,
+      "name": "Blueprint to Solid",
+      "nameHi": "ब्लूप्रिंट टू सॉलिड",
+      "tag": "Clean",
+      "durationMs": 1250,
+      "recommendedTheme": "studio-day",
+      "descriptionHi": "बारीक वेक्टर आउटलाइन ड्रॉ होकर सॉलिड फ़िल में बदलती है, फिर वर्डमार्क नीचे उभरता है।",
+      "useCaseHi": "Clean Editorial Intro",
+      "params": {
+        "overshoot": 1.3,
+        "sheenEnabled": true,
+        "orbitArcEnabled": false,
+        "irisEnabled": false,
+        "blinkEnabled": true,
+        "wordmarkEnabled": true,
+        "shadowEnabled": true,
+        "exitEnabled": true,
+        "loop": false,
+        "speed": 1
+      }
+    }
+  ]
+}
+
+
+================================================================================
+2. FILE: app/src/main/res/drawable/ic_sb_vector.xml (FIXED CLIP-PATH & NO FLICKER)
+================================================================================
+<!-- CRITICAL FIXES APPLIED:
+     1. <clip-path> is isolated inside `cards_clip_group` so `folder_group` and
+        `letter_s` / `letter_b` are NEVER clipped!
+     2. Initial transforms match `avd_sb_launcher.xml` valueFrom states to prevent
+        first-frame flicker before startOffset triggers. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer orbital accent ring -->
+    <path
+        android:name="orbit_ring"
+        android:pathData="M 54,18 A 36,36 0 1 1 53.99,18 Z"
+        android:strokeColor="#01E0EE"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:trimPathEnd="0"
+        android:strokeAlpha="0.9" />
+
+    <!-- Scaled inside 66dp Android 12+ SplashScreen safe zone -->
+    <group
+        android:name="safe_root"
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.18"
+        android:scaleY="0.18">
+
+        <path
+            android:name="bg_path"
+            android:fillColor="#01e0ee"
+            android:pathData="M 54,0 C 89,0 108,19 108,54 C 108,89 89,108 54,108 C 19,108 0,89 0,54 C 0,19 19,0 54,0 Z" />
+
+        <!-- Isolated clip group ONLY for cards and bug -->
+        <group android:name="cards_clip_group">
+            <clip-path android:pathData="M 10,0 L 98,0 L 98,55 L 10,55 Z" />
+
+            <group
+                android:name="coral_group"
+                android:pivotX="60"
+                android:pivotY="44"
+                android:translateY="20"
+                android:rotation="1">
+                <path
+                    android:fillColor="#ff8a65"
+                    android:pathData="M 60.1,26.8 L 84.4,26.8 A 3.6,3.6 0 0 1 88.0,30.4 L 88.0,62.8 L 56.5,62.8 L 56.5,30.4 A 3.6,3.6 0 0 1 60.1,26.8 Z" />
+            </group>
+
+            <group
+                android:name="gray_group"
+                android:pivotX="45"
+                android:pivotY="46"
+                android:translateY="26">
+                <path
+                    android:fillColor="#d4d4d4"
+                    android:pathData="M 31.2,19.4 L 59.5,19.4 A 3.8,3.8 0 0 1 63.3,23.2 L 63.3,63.4 L 27.4,63.4 L 27.4,23.2 A 3.8,3.8 0 0 1 31.2,19.4 Z" />
+            </group>
+
+            <group
+                android:name="bug_group"
+                android:pivotX="45.4"
+                android:pivotY="38"
+                android:translateY="24"
+                android:scaleX="0.7"
+                android:scaleY="0.7">
+                <path
+                    android:pathData="M 42.2,27.0 L 39.2,22.8 M 48.6,27.0 L 51.6,22.8"
+                    android:strokeColor="#5b85fa"
+                    android:strokeWidth="1.4"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M 38.6,30.6 L 34.8,29.0 M 38.0,34.0 L 33.8,34.0 M 38.6,37.4 L 34.8,39.0 M 52.2,30.6 L 56.0,29.0 M 52.8,34.0 L 57.0,34.0 M 52.2,37.4 L 56.0,39.0"
+                    android:strokeColor="#5b85fa"
+                    android:strokeWidth="1.95"
+                    android:strokeLineCap="round" />
+                <path
+                    android:fillColor="#5b85fa"
+                    android:pathData="M 45.4,26.0 A 7.6,8.2 0 1 1 45.39,26.0 Z" />
+                <path
+                    android:fillColor="#ffffff"
+                    android:pathData="M 42.6,29.92 A 1.38,1.38 0 1 1 42.59,29.92 Z M 48.2,29.92 A 1.38,1.38 0 1 1 48.19,29.92 Z" />
+            </group>
+        </group>
+
+        <!-- Folder & SB letters remain OUTSIDE cards_clip_group (100% unclipped) -->
+        <group
+            android:name="folder_group"
+            android:pivotX="54"
+            android:pivotY="66"
+            android:translateY="22"
+            android:scaleX="0.78"
+            android:scaleY="0.86">
+            <path
+                android:fillColor="#474747"
+                android:pathData="M 25.6,35.0 L 45.2,35.0 C 47.4,35.0 49.0,36.2 50.8,38.2 C 52.3,39.9 53.6,41.3 56.0,41.3 L 82.3,41.3 A 4.5,4.5 0 0 1 86.8,45.8 L 86.8,81.0 A 4.5,4.5 0 0 1 82.3,85.5 L 25.6,85.5 A 4.5,4.5 0 0 1 21.1,81.0 L 21.1,39.5 A 4.5,4.5 0 0 1 25.6,35.0 Z" />
+            <path
+                android:name="letter_s"
+                android:pathData="M 48.6,56.3 C 47.7,54.5 45.7,53.9 43.0,53.9 C 39.1,53.9 36.8,55.7 36.8,58.2 C 36.8,60.7 38.8,61.8 43.0,62.4 C 47.2,63.0 49.2,64.2 49.2,66.9 C 49.2,69.5 46.7,71.0 42.8,71.0 C 39.6,71.0 37.5,70.0 36.6,68.1"
+                android:strokeColor="#ffffff"
+                android:strokeWidth="3.45"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:trimPathEnd="0" />
+            <path
+                android:name="letter_b"
+                android:pathData="M 57.8,70.9 L 57.8,53.9 L 65.4,53.9 C 68.7,53.9 70.8,55.5 70.8,58.0 C 70.8,60.2 69.2,61.7 66.5,62.0 C 69.6,62.3 71.3,63.9 71.3,66.5 C 71.3,69.2 69.1,70.9 65.6,70.9 Z M 57.8,62.0 L 65.5,62.0"
+                android:strokeColor="#ffffff"
+                android:strokeWidth="3.45"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:trimPathEnd="0" />
+        </group>
+    </group>
+</vector>
+
+
+================================================================================
+3. FILE: app/src/main/res/drawable/avd_sb_launcher.xml (TUNED ~1250ms TOTAL)
+================================================================================
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/ic_sb_vector">
+
+    <!-- 1. Cyan Orbital Arc Sweep & Fade -->
+    <target android:name="orbit_ring">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="trimPathEnd"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:duration="760"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator
+                    android:propertyName="strokeAlpha"
+                    android:startOffset="760"
+                    android:valueFrom="0.9"
+                    android:valueTo="0"
+                    android:duration="220"
+                    android:interpolator="@android:interpolator/decelerate_cubic" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 2. Brand Squircle Pop In -->
+    <target android:name="safe_root">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.18"
+                    android:valueTo="0.60"
+                    android:duration="620"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.18"
+                    android:valueTo="0.60"
+                    android:duration="620"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 3. Folder Spring Rise -->
+    <target android:name="folder_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="210"
+                    android:valueFrom="22"
+                    android:valueTo="0"
+                    android:duration="620"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="210"
+                    android:valueFrom="0.78"
+                    android:valueTo="1"
+                    android:duration="620"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="210"
+                    android:valueFrom="0.86"
+                    android:valueTo="1"
+                    android:duration="620"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 4. Gray & Coral Cards Fan Out -->
+    <target android:name="gray_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:startOffset="420"
+                android:valueFrom="26"
+                android:valueTo="0"
+                android:duration="580"
+                android:interpolator="@android:interpolator/overshoot" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="coral_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="520"
+                    android:valueFrom="20"
+                    android:valueTo="0"
+                    android:duration="580"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="rotation"
+                    android:startOffset="520"
+                    android:valueFrom="1"
+                    android:valueTo="25"
+                    android:duration="580"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 5. Bug Peek Bounce -->
+    <target android:name="bug_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="620"
+                    android:valueFrom="24"
+                    android:valueTo="0"
+                    android:duration="520"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="620"
+                    android:valueFrom="0.7"
+                    android:valueTo="1"
+                    android:duration="520"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="620"
+                    android:valueFrom="0.7"
+                    android:valueTo="1"
+                    android:duration="520"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 6. Razor-Sharp 'S' & 'B' Draw -->
+    <target android:name="letter_s">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:startOffset="660"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="520"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="letter_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:startOffset="730"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="520"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+</animated-vector>
+
+
+================================================================================
+4. FILE: app/src/main/res/values/themes.xml
+================================================================================
+<resources>
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#121820</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_sb_launcher</item>
+        <item name="windowSplashScreenAnimationDuration">1250</item>
+        <item name="postSplashScreenTheme">@style/Theme.ExistingApp</item>
+    </style>
+</resources>
+
+
+================================================================================
+5. FILE: LaunchConfigRepository.kt (LIGHTWEIGHT SERVER-DRIVEN JSON REPO)
+================================================================================
+// Place in real app package (e.g., <real.package>.splash.LaunchConfigRepository)
+// Uses built-in HttpsURLConnection (NO OkHttp dependency needed).
+// Full Java interop via @JvmStatic.
+package com.sb.manager.splash
+
+import android.content.Context
+import org.json.JSONObject
+import java.net.URL
+import java.util.concurrent.Executors
+import javax.net.ssl.HttpsURLConnection
+
+data class LaunchColors(
+    val background: String = "#01e0ee",
+    val folder: String = "#474747",
+    val grayCard: String = "#d4d4d4",
+    val coralCard: String = "#ff8a65",
+    val bug: String = "#5b85fa",
+    val ink: String = "#ffffff"
+)
+
+data class RemoteLaunchConfig(
+    val activePresetId: String,
+    val activeThemeId: String,
+    val appTitle: String,
+    val subtitle: String,
+    val splashStartBg: String,
+    val splashFloodBg: String,
+    val textPrimary: String,
+    val accentRing: String,
+    val statusBarDark: Boolean,
+    val durationMs: Long,
+    val overshoot: Float,
+    val sheenEnabled: Boolean,
+    val orbitArcEnabled: Boolean,
+    val irisEnabled: Boolean,
+    val blinkEnabled: Boolean,
+    val wordmarkEnabled: Boolean,
+    val exitEnabled: Boolean,
+    val colors: LaunchColors
+)
+
+object LaunchConfigRepository {
+    const val REMOTE_LAUNCH_CONFIG_URL =
+        "https://raw.githubusercontent.com/tech-subodh/SB_Manager/main/data/launch-config.json"
+
+    private const val PREFS = "sb_launch_config_prefs"
+    private const val KEY_JSON = "cached_launch_config_json"
+    private val HEX_RE = Regex("^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+    private val executor = Executors.newSingleThreadExecutor()
+
+    @JvmStatic
+    fun readLocal(context: Context): RemoteLaunchConfig {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val cached = prefs.getString(KEY_JSON, null)
+        if (!cached.isNullOrBlank()) {
+            parseSafe(cached)?.let { return it }
+        }
+        return try {
+            val assetText = context.assets.open("launch-config.json").bufferedReader().use { it.readText() }
+            parseSafe(assetText) ?: defaultConfig()
+        } catch (_: Exception) {
+            defaultConfig()
+        }
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun refreshFromRemote(
+        context: Context,
+        httpsUrl: String = REMOTE_LAUNCH_CONFIG_URL
+    ) {
+        if (!httpsUrl.startsWith("https://")) return
+        val appContext = context.applicationContext
+        executor.execute {
+            var conn: HttpsURLConnection? = null
+            try {
+                conn = (URL(httpsUrl).openConnection() as HttpsURLConnection).apply {
+                    connectTimeout = 4000
+                    readTimeout = 4000
+                    requestMethod = "GET"
+                }
+                if (conn.responseCode !in 200..299) return@execute
+                val body = conn.inputStream.bufferedReader().use { it.readText() }
+                if (body.length > 131_072) return@execute
+                if (parseSafe(body) != null) {
+                    appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                        .edit()
+                        .putString(KEY_JSON, body)
+                        .apply()
+                }
+            } catch (_: Exception) {
+                // Keep cached/local fallback silently
+            } finally {
+                conn?.disconnect()
+            }
+        }
+    }
+
+    private fun safeHex(value: String?, fallback: String): String =
+        if (value != null && HEX_RE.matches(value)) value else fallback
+
+    private fun parseSafe(raw: String): RemoteLaunchConfig? {
+        return try {
+            val json = JSONObject(raw)
+            val presetId = json.optString("activePresetId", "cinema-iris")
+            val themeId = json.optString("activeThemeId", "cyan-iris")
+            val appTitle = json.optString("appTitle", "SB Manager").take(40)
+            val subtitle = json.optString("subtitle", "Smart Files & APK Tools").take(60)
+
+            val colorsObj = json.optJSONObject("colors")
+            val colors = LaunchColors(
+                background = safeHex(colorsObj?.optString("background"), "#01e0ee"),
+                folder = safeHex(colorsObj?.optString("folder"), "#474747"),
+                grayCard = safeHex(colorsObj?.optString("grayCard"), "#d4d4d4"),
+                coralCard = safeHex(colorsObj?.optString("coralCard"), "#ff8a65"),
+                bug = safeHex(colorsObj?.optString("bug"), "#5b85fa"),
+                ink = safeHex(colorsObj?.optString("ink"), "#ffffff")
+            )
+
+            var splashStartBg = "#121820"
+            var splashFloodBg = "#01E0EE"
+            var textPrimary = "#F8FAFC"
+            var accentRing = "#01E0EE"
+            var statusBarDark = false
+
+            val themes = json.optJSONArray("themes")
+            if (themes != null) {
+                for (i in 0 until themes.length()) {
+                    val t = themes.optJSONObject(i) ?: continue
+                    if (t.optString("id") == themeId) {
+                        splashStartBg = safeHex(t.optString("splashStartBg"), splashStartBg)
+                        splashFloodBg = safeHex(t.optString("splashFloodBg"), splashFloodBg)
+                        textPrimary = safeHex(t.optString("textPrimary"), textPrimary)
+                        accentRing = safeHex(t.optString("accentRing"), accentRing)
+                        statusBarDark = t.optBoolean("statusBarDark", false)
+                        break
+                    }
+                }
+            }
+
+            var durationMs = 1250L
+            var overshoot = 1.45f
+            var sheenEnabled = true
+            var orbitArcEnabled = true
+            var irisEnabled = true
+            var blinkEnabled = true
+            var wordmarkEnabled = true
+            var exitEnabled = true
+
+            val presets = json.optJSONArray("presets")
+            if (presets != null) {
+                for (i in 0 until presets.length()) {
+                    val p = presets.optJSONObject(i) ?: continue
+                    if (p.optString("id") == presetId) {
+                        durationMs = p.optLong("durationMs", 1250L).coerceIn(500L, 3500L)
+                        val params = p.optJSONObject("params")
+                        if (params != null) {
+                            overshoot = params.optDouble("overshoot", 1.45).toFloat().coerceIn(0.5f, 2.5f)
+                            sheenEnabled = params.optBoolean("sheenEnabled", true)
+                            orbitArcEnabled = params.optBoolean("orbitArcEnabled", true)
+                            irisEnabled = params.optBoolean("irisEnabled", true)
+                            blinkEnabled = params.optBoolean("blinkEnabled", true)
+                            wordmarkEnabled = params.optBoolean("wordmarkEnabled", true)
+                            exitEnabled = params.optBoolean("exitEnabled", true)
+                        }
+                        break
+                    }
+                }
+            }
+
+            RemoteLaunchConfig(
+                activePresetId = presetId,
+                activeThemeId = themeId,
+                appTitle = appTitle,
+                subtitle = subtitle,
+                splashStartBg = splashStartBg,
+                splashFloodBg = splashFloodBg,
+                textPrimary = textPrimary,
+                accentRing = accentRing,
+                statusBarDark = statusBarDark,
+                durationMs = durationMs,
+                overshoot = overshoot,
+                sheenEnabled = sheenEnabled,
+                orbitArcEnabled = orbitArcEnabled,
+                irisEnabled = irisEnabled,
+                blinkEnabled = blinkEnabled,
+                wordmarkEnabled = wordmarkEnabled,
+                exitEnabled = exitEnabled,
+                colors = colors
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun defaultConfig() = RemoteLaunchConfig(
+        activePresetId = "cinema-iris",
+        activeThemeId = "cyan-iris",
+        appTitle = "SB Manager",
+        subtitle = "Smart Files & APK Tools",
+        splashStartBg = "#121820",
+        splashFloodBg = "#01E0EE",
+        textPrimary = "#F8FAFC",
+        accentRing = "#01E0EE",
+        statusBarDark = false,
+        durationMs = 1250L,
+        overshoot = 1.45f,
+        sheenEnabled = true,
+        orbitArcEnabled = true,
+        irisEnabled = true,
+        blinkEnabled = true,
+        wordmarkEnabled = true,
+        exitEnabled = true,
+        colors = LaunchColors()
+    )
+}
+
+
+================================================================================
+6. DYNAMIC SERVER-DRIVEN OVERLAY & LAUNCHER INTEGRATION (KOTLIN + JAVA INTEROP)
+================================================================================
+Because Android 12+'s OS SplashScreen cannot dynamically change colors/presets
+from remote JSON at runtime, implement TWO clean Kotlin helpers:
+
+A. `SbLaunchOverlayView.kt`:
+   - Lightweight, hardware-accelerated custom `View` drawn with `Canvas` + `Path`
+     + `ValueAnimator` that renders the exact SB icon layers (`orbit_ring`,
+     squircle `background`, clipped `coralCard` + `grayCard` + `bug` with blink,
+     `folder`, `S` & `B` stroke draw, diagonal `sheen` sweep, and optional
+     `appTitle` wordmark) using LIVE values from `RemoteLaunchConfig`.
+   - Applies live `splashStartBg`, `splashFloodBg`, `textPrimary`, `accentRing`,
+     all 6 `colors`, `durationMs`, `overshoot`, and feature toggles dynamically.
+   - Plays once on cold launch (`savedInstanceState == null`), animates a smooth
+     exit zoom + fade out (300ms), and removes itself cleanly from the parent.
+
+B. `SbSplashHelper.kt` (`@JvmStatic` for existing Java Launcher Activity):
+   - Call `SbSplashHelper.install(this)` BEFORE `super.onCreate(savedInstanceState)`
+     in the real existing Launcher Activity to install `androidx.core.splashscreen`
+     and immediately hand off with zero double-splash delay.
+   - Call `SbSplashHelper.attachOverlayIfColdStart(this, savedInstanceState)`
+     right after `setContentView(...)`:
+       1. Reads `LaunchConfigRepository.readLocal(this)` instantly (0ms block).
+       2. Attaches `SbLaunchOverlayView` over the Activity's decor/content root
+          ONLY on cold start (`savedInstanceState == null`).
+       3. Triggers `LaunchConfigRepository.refreshFromRemote(this)` asynchronously
+          in the background so server updates take effect on the next launch.
+
+
+================================================================================
+7. FINAL VERIFICATION & GIT COMMANDS FOR ANTIGRAVITY
+================================================================================
+[ ] Real package name & real `postSplashScreenTheme` applied (no placeholders)
+[ ] `ic_sb_vector.xml` renders `folder_group` and `SB` letters 100% unclipped
+[ ] Zero first-frame flicker before `startOffset`
+[ ] `data/launch-config.json` & `app/src/main/assets/launch-config.json` synced
+[ ] Unit test added for `LaunchConfigRepository` JSON parsing & fallback
+[ ] `./gradlew assembleFullDebug -Pmp.arm64only=true` passes with 0 errors
+[ ] Commit, push to `tech-subodh/SB_Manager`, and verify GitHub Actions APK build
+================================================================================
+END OF COMPLETE FIXED PLAN
+================================================================================
